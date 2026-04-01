@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: clothes-shop
+    env: docker
+    dockerfilePath: Dockerfile
+    plan: starter
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+      # nếu cần DB, thêm:
+      # - key: MONGODB_CONNECTION_STRING
+      #   value: $MONGODB_CONNECTION_STRING

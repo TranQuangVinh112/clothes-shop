@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#"><i class="fas fa-tshirt"></i> VShop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nam">Đồ Nam</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#nu">Đồ Nữ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cart"><i class="fas fa-shopping-cart"></i> Giỏ hàng (<%= cart.length %>)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/wishlist"><i class="fas fa-heart"></i> Yêu thích (<%= wishlist.length %>)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><i class="fas fa-user-shield"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <!-- Hero Section -->
+        <div class="hero-section rounded p-5 mb-5 shadow">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-white">Khám phá phong cách của bạn</h1>
+                    <p class="lead text-white">Bộ sưu tập thời trang nam nữ chất lượng cao với giá cả phải chăng. VShop giúp bạn tỏa sáng mỗi ngày.</p>
+                    <p class="text-white-75">Thiết kế thanh lịch, cập nhật thường xuyên, giao hàng nhanh và hỗ trợ đổi trả 30 ngày.</p>
+                    <a href="#nam" class="btn btn-light btn-lg me-3"><i class="fas fa-male"></i> Đồ Nam</a>
+                    <a href="#nu" class="btn btn-outline-light btn-lg"><i class="fas fa-female"></i> Đồ Nữ</a>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="hero-graphic">
+                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80" alt="Fashion hero">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary">Chào mừng đến với VShop</h1>
+            <p class="lead text-muted">Khám phá bộ sưu tập thời trang nam và nữ chất lượng cao</p>
+        </div>
+
+        <section id="nam" class="mb-5">
+            <h2 class="section-title text-center mb-4"><i class="fas fa-male"></i> Đồ Nam</h2>
+            <div class="row g-4">
+                <% products.filter(p=>p.category==='nam').forEach(p=>{ %>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="<%= p.image %>" class="card-img-top" alt="<%= p.name %>">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title"><%= p.name %></h5>
+                            <p class="card-text text-success fw-bold"><%= p.price %> VND</p>
+                            <div class="mt-auto">
+                                <a href="/product/<%= p.id %>" class="btn btn-primary me-2"><i class="fas fa-eye"></i> Xem</a>
+                                <a href="/add-to-cart/<%= p.id %>" class="btn btn-success me-2"><i class="fas fa-cart-plus"></i></a>
+                                <a href="/wishlist/<%= p.id %>" class="btn btn-danger"><i class="fas fa-heart"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+        </section>
+
+        <section id="nu" class="mb-5">
+            <h2 class="section-title text-center mb-4"><i class="fas fa-female"></i> Đồ Nữ</h2>
+            <div class="row g-4">
+                <% products.filter(p=>p.category==='nu').forEach(p=>{ %>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card product-card h-100 shadow-sm">
+                        <img src="<%= p.image %>" class="card-img-top" alt="<%= p.name %>">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title"><%= p.name %></h5>
+                            <p class="card-text text-success fw-bold"><%= p.price %> VND</p>
+                            <div class="mt-auto">
+                                <a href="/product/<%= p.id %>" class="btn btn-primary me-2"><i class="fas fa-eye"></i> Xem</a>
+                                <a href="/add-to-cart/<%= p.id %>" class="btn btn-success me-2"><i class="fas fa-cart-plus"></i></a>
+                                <a href="/wishlist/<%= p.id %>" class="btn btn-danger"><i class="fas fa-heart"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+        </section>
+    </div>
+
+    <!-- Giới thiệu và Liên hệ -->
+    <div class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h2 class="text-primary mb-3">Về VShop</h2>
+                    <p class="lead">Chào mừng bạn đến với VShop - nơi hội tụ những xu hướng thời trang mới nhất cho nam và nữ. Chúng tôi cam kết mang đến cho bạn những sản phẩm chất lượng với giá cả hợp lý, phong cách đa dạng và dịch vụ tận tâm.</p>
+                    <p>Với đội ngũ chuyên nghiệp và kinh nghiệm dày dặn, VShop luôn cập nhật những mẫu mã thời trang hot nhất từ các thương hiệu uy tín trên thế giới.</p>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="text-primary mb-3">Liên hệ với chúng tôi</h2>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt text-primary me-2"></i> Địa chỉ: 123 Đường Thời Trang, Quận 1, TP.HCM</p>
+                        <p><i class="fas fa-phone text-primary me-2"></i> Điện thoại: (028) 1234-5678</p>
+                        <p><i class="fas fa-envelope text-primary me-2"></i> Email: info@vshop.vn</p>
+                        <p><i class="fas fa-clock text-primary me-2"></i> Giờ mở cửa: 9:00 - 21:00 (Thứ 2 - Chủ nhật)</p>
+                    </div>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-primary me-3 fs-4"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-primary me-3 fs-4"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-primary fs-4"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4 mt-0">
+        <div class="container text-center">
+            <p>&copy; 2024 VShop. Tất cả quyền được bảo lưu.</p>
+            <div class="social-links">
+                <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-light"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

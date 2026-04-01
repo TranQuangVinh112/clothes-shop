@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> - VShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/"><i class="fas fa-tshirt"></i> VShop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#nam">Đồ Nam</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#nu">Đồ Nữ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cart"><i class="fas fa-shopping-cart"></i> Giỏ hàng (<%= cart.length %>)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/wishlist"><i class="fas fa-heart"></i> Yêu thích (<%= wishlist.length %>)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login"><i class="fas fa-user-shield"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="<%= product.image %>" class="img-fluid rounded shadow" alt="<%= product.name %>">
+            </div>
+            <div class="col-md-6">
+                <h1 class="display-5 text-primary mb-3"><%= product.name %></h1>
+                <p class="lead text-muted mb-3"><%= product.description %></p>
+                <h3 class="text-success fw-bold mb-4"><%= product.price %> VND</h3>
+                <div class="d-flex gap-3 mb-4">
+                    <a href="/add-to-cart/<%= product.id %>" class="btn btn-success btn-lg"><i class="fas fa-cart-plus"></i> Thêm vào giỏ hàng</a>
+                    <a href="/wishlist/<%= product.id %>" class="btn btn-danger btn-lg"><i class="fas fa-heart"></i> Yêu thích</a>
+                </div>
+                <a href="/" class="btn btn-outline-primary"><i class="fas fa-arrow-left"></i> Quay lại trang chủ</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2024 VShop. Tất cả quyền được bảo lưu.</p>
+            <div class="social-links">
+                <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-light"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
